@@ -9,7 +9,7 @@ import gradio as gr
 
 import rag_utils as ru
 
-# ---------------------------------------------------------------- load everything once at start-up
+# load models and the vector DB once at start-up
 print("Loading embedding model:", ru.EMBED_MODEL)
 embedder = ru.Embedder()
 collection = ru.get_collection()

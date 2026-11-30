@@ -21,7 +21,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
 OUT = Path("data/courses")
 
 COURSES = {
-    # ------------------------------------------------------------------ PY101
+    # PY101
     "PY101": {
         "title": "Introduction to Python Programming",
         "syllabus": [
@@ -127,7 +127,7 @@ COURSES = {
              "No. The PY101 midterm is closed book, but you may bring one handwritten A4 cheat sheet."),
         ],
     },
-    # ------------------------------------------------------------------ DA201
+    # DA201
     "DA201": {
         "title": "Data Analysis with Pandas",
         "syllabus": [
@@ -216,7 +216,7 @@ COURSES = {
              "No. The DA201 capstone is individual."),
         ],
     },
-    # ------------------------------------------------------------------ ML301
+    # ML301
     "ML301": {
         "title": "Machine Learning Fundamentals",
         "syllabus": [
@@ -327,17 +327,20 @@ def make_pdf(path, code, info):
     for i, (heading, text) in enumerate(info["syllabus"]):
         story += [Paragraph(heading, styles["Heading2"]), Paragraph(text, styles["BodyText"]), Spacer(1, 10)]
         if i == 3:
-            story.append(PageBreak())                      # makes a multi-page PDF (tests page metadata)
+            story.append(PageBreak())                      # second page
 
-    def footer(canvas, doc):                               # a repeated footer = noise the cleaner must remove
+    def footer(canvas, doc):                               # repeated footer, removed later by the cleaning step
         canvas.setFont("Helvetica", 8)
         canvas.drawString(40, 25, f"{code} Syllabus | Page {doc.page}")
 
-    SimpleDocTemplate(str(path), pagesize=A4).build(story, onFirstPage=footer, onLaterPages=footer)
+    SimpleDocTemplate(str(path), pagesize=A4, title=f"{code} Syllabus", author="Ahmed Hazem").build(story, onFirstPage=footer, onLaterPages=footer)
 
 
 def make_docx(path, code, info):
     doc = Document()
+    doc.core_properties.author = "Ahmed Hazem"
+    doc.core_properties.comments = ""
+    doc.core_properties.title = f"{code} Lecture Notes"
     doc.add_heading(f"{code} - {info['title']}: Lecture Notes", level=0)
     for heading, text in info["lectures"]:
         doc.add_heading(heading, level=1)

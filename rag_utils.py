@@ -1,16 +1,7 @@
 """
-rag_utils.py - every step of the Course Q&A RAG pipeline in one module.
+RAG pipeline for the course Q&A system, used by both the notebook and app.py.
 
-    1. LOAD     read PDF / DOCX / CSV / TXT files into "documents" (text + metadata)
-    2. CLEAN    remove PDF headers/footers, re-join wrapped lines, fix spacing
-    3. CHUNK    cut documents into ~800-character overlapping pieces
-    4. EMBED    turn every chunk into a vector (BAAI/bge-small-en-v1.5)
-    5. STORE    save vectors + text + metadata in a ChromaDB vector database
-    6. RETRIEVE embed the question, find the most similar chunks
-    7. GENERATE give the chunks to a local LLM (Qwen2.5-1.5B-Instruct) and ask it to
-                answer ONLY from them, citing sources as [1], [2], ...
-
-The notebook (rag_course_qa.ipynb) and the app (app.py) both import this file.
+Steps: load files -> clean -> chunk -> embed (bge-small) -> ChromaDB -> retrieve -> answer with Qwen2.5-1.5B.
 """
 import json
 import re
@@ -20,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-# ----------------------------------------------------------------------------- settings
+# settings
 DATA_DIR = Path("data/courses")
 DB_DIR = "vector_db"                                   # ChromaDB saves its files here
 COLLECTION = "course_materials"
@@ -34,7 +25,7 @@ NOT_FOUND = "I couldn't find this in the course materials."
 SUPPORTED = {".pdf", ".docx", ".csv", ".txt"}
 
 
-# ============================================================================ 1. LOAD
+# --- 1. Load ---
 def load_pdf(path):
     """One document per page, so answers can cite the page number."""
     from pypdf import PdfReader
@@ -95,7 +86,7 @@ def load_course_files(data_dir=DATA_DIR):
     return docs
 
 
-# ============================================================================ 2. CLEAN
+# --- 2. Clean ---
 def remove_repeated_lines(pages):
     """Drop lines that appear on more than half the pages (digits ignored) - i.e. headers and footers."""
     if len(pages) < 2:
@@ -121,11 +112,10 @@ def clean_documents(docs):
     return [d for d in docs if len(d["text"]) > 20]     # drop empty / near-empty pieces
 
 
-# ============================================================================ 3. CHUNK
+# --- 3. Chunk ---
 def split_text(text, size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
-    """Pack paragraphs (then sentences, if a paragraph is too long) into chunks of <= size chars.
-    Each new chunk starts with the last ~overlap characters of the previous one, so a fact that
-    sits on a boundary is not cut in half."""
+    """Pack paragraphs (or sentences, for long paragraphs) into chunks of up to `size` chars,
+    starting each chunk with the last `overlap` chars of the previous one."""
     pieces = []
     for para in re.split(r"\n\s*\n", text):
         para = " ".join(para.split())                   # re-join hard-wrapped lines
@@ -152,15 +142,14 @@ def chunk_documents(docs, size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
     for d in docs:
         for i, piece in enumerate(split_text(d["text"], size, overlap)):
             meta = {k: v for k, v in d.items() if k != "text"}
-            # The course + section label is written INTO the chunk, so a question like
-            # "When is the ML301 midterm?" matches the right course's chunk.
+            # put the course/file label inside the chunk text so course codes in a question match it
             header = f"[{d['course']} - {d['course_title']} | {d['source']} | {d['location']}]"
             chunks.append({"id": f"{d['course']}/{d['source']}/{d['location']}/{i}",
                            "text": f"{header}\n{piece}", "metadata": meta})
     return chunks
 
 
-# ============================================================================ 4. EMBED
+# --- 4. Embed ---
 class Embedder:
     """Wraps a sentence-transformers model. bge models want a short instruction before *queries*."""
     QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
@@ -177,7 +166,7 @@ class Embedder:
         return self.model.encode(self.QUERY_PREFIX + text, normalize_embeddings=True).tolist()
 
 
-# ============================================================================ 5. STORE
+# --- 5. Store ---
 def get_collection(db_dir=DB_DIR, reset=False):
     import chromadb
     client = chromadb.PersistentClient(path=db_dir)
@@ -198,7 +187,7 @@ def build_index(chunks, embedder, db_dir=DB_DIR, batch_size=64):
     return col
 
 
-# ============================================================================ 6. RETRIEVE
+# --- 6. Retrieve ---
 def retrieve(question, collection, embedder, k=TOP_K, course=None):
     """Return the k most similar chunks (optionally only from one course), best first."""
     where = {"course": course} if course and course != "All courses" else None
@@ -207,7 +196,7 @@ def retrieve(question, collection, embedder, k=TOP_K, course=None):
             for doc, dist, meta in zip(res["documents"][0], res["distances"][0], res["metadatas"][0])]
 
 
-# ============================================================================ 7. GENERATE
+# --- 7. Generate ---
 SYSTEM_PROMPT = (
     "You are a teaching assistant answering student questions about their courses.\n"
     "Rules:\n"
