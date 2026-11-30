@@ -1,0 +1,13 @@
+week,topic,reading,deliverable,date
+1,Setup and first program,Chapter 1,Lab 1,2026-09-27
+2,Variables and data types,Chapter 2,Lab 2,2026-10-04
+3,Conditions,Chapter 3,Lab 3,2026-10-11
+4,Loops,Chapter 4,Assignment 1 released,2026-10-18
+5,Functions,Chapter 5,Assignment 1 due,2026-10-25
+6,"Lists, tuples and dictionaries",Chapter 6,Lab 6,2026-11-01
+7,Midterm exam,Chapters 1-6,"Midterm exam (Lab 3, 10:00)",2026-11-08
+8,Files,Chapter 7,Lab 8,2026-11-15
+9,Error handling,Chapter 8,Assignment 2 due,2026-11-22
+10,Object-oriented programming,Chapter 9,Final project proposal due,2026-11-29
+11,Project work,-,Project check-in with TA,2026-12-06
+12,Final project presentations,-,Final project due,2026-12-13

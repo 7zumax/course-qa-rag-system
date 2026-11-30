@@ -1,0 +1,16 @@
+ML301 Machine Learning Fundamentals - Frequently Asked Questions
+
+Q: Which textbook does ML301 use?
+A: Hands-On Machine Learning with Scikit-Learn, Keras and TensorFlow by Aurelien Geron. Chapter numbers in the schedule refer to this book.
+
+Q: Can I use deep learning in the competition?
+A: No. The ML301 competition is limited to scikit-learn models so that everyone competes on feature engineering and evaluation.
+
+Q: What is the minimum score needed on the final exam?
+A: You need at least 40% on the ML301 final exam to pass, regardless of your other grades.
+
+Q: Is a calculator allowed in exams?
+A: Yes, a basic non-programmable calculator is allowed in both ML301 exams.
+
+Q: Where do I submit labs?
+A: Submit the executed .ipynb notebook on the course page; notebooks without outputs are not graded.

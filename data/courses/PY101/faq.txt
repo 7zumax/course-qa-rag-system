@@ -1,0 +1,19 @@
+PY101 Introduction to Python Programming - Frequently Asked Questions
+
+Q: Do I need programming experience before PY101?
+A: No. PY101 starts from zero and assumes no prior programming knowledge.
+
+Q: Which Python version should I install?
+A: Install Python 3.11 or newer. Older versions may not run the lab files.
+
+Q: Can I work in a team on the final project?
+A: Yes, teams of up to 2 students are allowed for the final project. Assignments are individual.
+
+Q: What happens if I miss the midterm?
+A: With a medical certificate or accepted excuse submitted within 3 days, you can sit a make-up midterm in week 9. Without an excuse the midterm grade is zero.
+
+Q: How do I submit labs?
+A: Upload your .py file to the course page on the learning platform before 23:59 on the due date.
+
+Q: Is the midterm open book?
+A: No. The PY101 midterm is closed book, but you may bring one handwritten A4 cheat sheet.

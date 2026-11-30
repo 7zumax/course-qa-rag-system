@@ -1,0 +1,12 @@
+chromadb
+sentence-transformers
+transformers
+torch
+accelerate
+pypdf
+python-docx
+reportlab
+pillow<13
+pandas
+gradio
+jupyter

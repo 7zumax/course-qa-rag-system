@@ -1,0 +1,16 @@
+DA201 Data Analysis with Pandas - Frequently Asked Questions
+
+Q: Is there a final exam in DA201?
+A: No. DA201 has no written final exam; the final capstone report is worth 40% of the grade.
+
+Q: Can I use Google Colab instead of Anaconda?
+A: Yes, Google Colab is accepted as long as you download and submit the .ipynb file.
+
+Q: Are sessions recorded?
+A: Yes. Every Zoom session is recorded and uploaded to the course page within 24 hours.
+
+Q: What should I do if my dataset is too large?
+A: Work on a random sample with df.sample(n=50000, random_state=42) while developing, then run the final notebook on the full data.
+
+Q: Can I do the capstone in a team?
+A: No. The DA201 capstone is individual.

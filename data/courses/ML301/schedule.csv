@@ -1,0 +1,13 @@
+week,topic,reading,deliverable,date
+1,What is machine learning,Ch. 1,-,2026-09-26
+2,Train/test split,Ch. 2,Lab 1 released,2026-10-03
+3,Overfitting and underfitting,Ch. 3,Lab 1 due,2026-10-10
+4,Linear and logistic regression,Ch. 4,Lab 2 released,2026-10-17
+5,Decision trees and random forests,Ch. 6,Lab 2 due,2026-10-24
+6,Midterm exam,Ch. 1-6,"Midterm exam (Hall B, 14:00)",2026-10-31
+7,Evaluation metrics,Ch. 3,Lab 3 released,2026-11-07
+8,Cross-validation,Ch. 2,Lab 3 due,2026-11-14
+9,Pipelines and feature scaling,Ch. 2,Competition opens,2026-11-21
+10,k-means clustering,Ch. 9,Lab 4 due,2026-11-28
+11,Review,-,Competition closes,2026-12-05
+12,Final exam,All chapters,"Final exam (Hall B, 14:00)",2026-12-12

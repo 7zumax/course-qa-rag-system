@@ -1,0 +1,4 @@
+vector_db/
+__pycache__/
+*_log.txt
+.ipynb_checkpoints/

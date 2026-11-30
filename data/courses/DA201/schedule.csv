@@ -1,0 +1,11 @@
+week,topic,reading,deliverable,date
+1,Series and DataFrames,Notes 1,Notebook 1,2026-10-04
+2,Selecting and filtering,Notes 2,Notebook 2 + Quiz 1,2026-10-11
+3,Missing values and duplicates,Notes 3,Notebook 3,2026-10-18
+4,GroupBy and aggregation,Notes 4,Notebook 4 + Quiz 2,2026-10-25
+5,Merging and joining,Notes 5,Data-cleaning case study due,2026-11-01
+6,Dates and time series,Notes 6,Notebook 6 + Quiz 3,2026-11-08
+7,Visualization,Notes 7,Notebook 7,2026-11-15
+8,Capstone dataset approval,-,Capstone proposal due,2026-11-22
+9,Capstone work session,-,Capstone draft check,2026-11-29
+10,Capstone presentations,-,Capstone report due,2026-12-06
